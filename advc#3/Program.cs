@@ -1,4 +1,7 @@
-﻿namespace advc_3
+﻿using System;
+using System.Collections.Generic;
+
+namespace advc_3
 {
     internal class Program
     {
@@ -61,7 +64,106 @@
             }
             
         }
-#endregion
+        #endregion
+
+        #region 2
+
+// ==================== Book Class ====================
+public class Book1
+    {
+        public string ISBN { get; set; }
+        public string Title { get; set; }
+        public string[] Authors { get; set; }
+        public DateTime PublicationDate { get; set; }
+        public decimal Price { get; set; }
+
+        public Book1(string _ISBN, string _Title, string[] _Authors, DateTime _PublicationDate, decimal _Price)
+        {
+            ISBN = _ISBN;
+            Title = _Title;
+            Authors = _Authors;
+            PublicationDate = _PublicationDate;
+            Price = _Price;
+        }
+
+        public override string ToString()
+        {
+            return $"{Title} - {ISBN} - {Price:C}";
+        }
+    }
+
+    // ==================== BookFunctions Class ====================
+    public class BookFunctions1
+    {
+        public static string GetTitle(Book b)
+        {
+            return b.Title;
+        }
+
+        public static string GetAuthors(Book b)
+        {
+            return string.Join(", ", b.Authors);
+        }
+
+        public static string GetPrice(Book b)
+        {
+            return b.Price.ToString();
+        }
+    }
+
+    // ==================== LibraryEngine Class ====================
+    public delegate string BookDelegate(Book b);
+
+    public class LibraryEngine
+    {
+        public static void ProcessBooks1(List<Book> blist, BookDelegate fPtr)
+        {
+            foreach (Book b in blist)
+            {
+                Console.WriteLine(fPtr(b));
+            }
+        }
+
+        public static void ProcessBooks(List<Book> blist, Func<Book, string> fPtr)
+        {
+            foreach (Book b in blist)
+            {
+                Console.WriteLine(fPtr(b));
+            }
+        }
+    }
+
+    // ==================== Program Class ====================
+    public class Program1
+    {
+        public static void Main()
+        {
+            // Create book list
+            List<Book> books = new List<Book>
+        {
+            new Book("111", "C# Basics", new[] { "Ali", "Omar" }, new DateTime(2023, 5, 1), 150),
+            new Book("222", "Advanced C#", new[] { "Sara" }, new DateTime(2022, 8, 10), 200)
+        };
+
+            Console.WriteLine("===== 1. User Defined Delegate =====");
+            BookDelegate del1 = new BookDelegate(BookFunctions.GetTitle);
+            LibraryEngine.ProcessBooks1(books, del1);
+
+            Console.WriteLine("\n===== 2. Built-in Delegate (Func) =====");
+            LibraryEngine.ProcessBooks1(books, BookFunctions.GetAuthors);
+
+            Console.WriteLine("\n===== 3. Anonymous Method =====");
+            LibraryEngine.ProcessBooks1(books, delegate (Book b)
+            {
+                return b.ISBN;
+            });
+
+            Console.WriteLine("\n===== 4. Lambda Expression =====");
+            LibraryEngine.ProcessBooks1(books, b => b.PublicationDate.ToShortDateString());
+        }
+    }
+        #endregion
+
     }
 }
 
